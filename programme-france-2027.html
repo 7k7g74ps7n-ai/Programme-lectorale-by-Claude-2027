@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programme France 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bleu: #002395;
+    --rouge: #ED2939;
+    --blanc: #F8F6F0;
+    --noir: #0D0D0D;
+    --gris: #4A4A4A;
+    --gris-clair: #E8E4DC;
+    --or: #C9A84C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--blanc);
+    color: var(--noir);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--bleu);
+    color: white;
+    padding: 80px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%;
+    height: 100%;
+    background: var(--rouge);
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+    opacity: 0.15;
+  }
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--or); }
+  .hero-sub {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 600px;
+    margin-bottom: 40px;
+  }
+  .tricolor {
+    display: flex;
+    gap: 0;
+    width: 60px;
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .tricolor span { flex: 1; }
+  .tricolor span:nth-child(1) { background: var(--bleu); }
+  .tricolor span:nth-child(2) { background: white; }
+  .tricolor span:nth-child(3) { background: var(--rouge); }
+
+  /* AVERTISSEMENT */
+  .avertissement {
+    background: var(--noir);
+    color: white;
+    padding: 40px;
+    border-left: 4px solid var(--or);
+    margin: 0;
+  }
+  .avertissement p {
+    font-size: 1.05rem;
+    max-width: 800px;
+  }
+  .avertissement strong { color: var(--or); }
+
+  /* BUDGET GLOBAL */
+  .budget-global {
+    background: var(--gris-clair);
+    padding: 60px 40px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rouge);
+    margin-bottom: 20px;
+  }
+  .budget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .budget-card {
+    background: white;
+    padding: 28px 24px;
+    border-bottom: 3px solid var(--bleu);
+  }
+  .budget-card.rouge { border-bottom-color: var(--rouge); }
+  .budget-card.or { border-bottom-color: var(--or); }
+  .budget-card.vert { border-bottom-color: #2D7A4F; }
+  .budget-card .chiffre {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .budget-card .chiffre.positif { color: #2D7A4F; }
+  .budget-card .chiffre.negatif { color: var(--rouge); }
+  .budget-card .label { font-size: 0.85rem; color: var(--gris); }
+
+  /* BLOCS */
+  .bloc {
+    padding: 60px 40px;
+    border-bottom: 1px solid var(--gris-clair);
+  }
+  .bloc:nth-child(odd) { background: white; }
+  .bloc:nth-child(even) { background: var(--blanc); }
+
+  .bloc-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .bloc-numero {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--gris-clair);
+    flex-shrink: 0;
+    min-width: 80px;
+  }
+  .bloc-titre-wrap {}
+  .bloc-titre {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .bloc-desc { color: var(--gris); font-size: 0.95rem; max-width: 700px; }
+
+  /* MESURES */
+  .mesure {
+    background: white;
+    border: 1px solid var(--gris-clair);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .mesure-header {
+    padding: 24px 28px 20px;
+    border-left: 4px solid var(--bleu);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    transition: background 0.2s;
+  }
+  .mesure-header:hover { background: #f5f3ee; }
+  .mesure-header.rouge { border-left-color: var(--rouge); }
+  .mesure-header.or { border-left-color: var(--or); }
+  .mesure-header.vert { border-left-color: #2D7A4F; }
+  .mesure-num {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 6px;
+  }
+  .mesure-titre {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .mesure-budget-pill {
+    background: var(--bleu);
+    color: white;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border-radius: 2px;
+  }
+  .mesure-budget-pill.rouge { background: var(--rouge); }
+  .mesure-budget-pill.vert { background: #2D7A4F; }
+  .mesure-budget-pill.or { background: var(--or); color: var(--noir); }
+  .mesure-body {
+    padding: 0 28px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .mesure-body.open {
+    max-height: 2000px;
+    padding: 20px 28px 28px;
+  }
+  .mesure-body p { margin-bottom: 14px; color: var(--gris); font-size: 0.95rem; }
+  .mesure-body p:last-child { margin-bottom: 0; }
+
+  /* FICHES CITOYEN */
+  .fiche-citoyen {
+    margin-top: 20px;
+    border-top: 2px dashed var(--gris-clair);
+    padding-top: 20px;
+  }
+  .fiche-citoyen-titre {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--bleu);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fiche-citoyen-titre::before {
+    content: '👤';
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .fiche-blocs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 700px) { .fiche-blocs { grid-template-columns: 1fr; } }
+
+  .fiche-bloc {
+    padding: 16px;
+    border-radius: 4px;
+  }
+  .fiche-bloc.probleme {
+    background: #fff3f3;
+    border-left: 3px solid var(--rouge);
+  }
+  .fiche-bloc.proposition {
+    background: #f0f4ff;
+    border-left: 3px solid var(--bleu);
+  }
+  .fiche-bloc.financement {
+    background: #fffbee;
+    border-left: 3px solid var(--or);
+  }
+  .fiche-bloc-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .fiche-bloc.probleme .fiche-bloc-label { color: var(--rouge); }
+  .fiche-bloc.proposition .fiche-bloc-label { color: var(--bleu); }
+  .fiche-bloc.financement .fiche-bloc-label { color: #a07830; }
+  .fiche-bloc p {
+    font-size: 0.88rem !important;
+    color: var(--noir) !important;
+    margin: 0 !important;
+    line-height: 1.55;
+  }
+
+  .financement-box {
+    background: var(--gris-clair);
+    padding: 16px 20px;
+    margin-top: 16px;
+    border-left: 3px solid var(--or);
+  }
+  .financement-box .ft {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--or);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .financement-box p { color: var(--noir); font-size: 0.88rem; margin: 0; }
+
+  .retour-box {
+    background: #eef7f2;
+    padding: 16px 20px;
+    margin-top: 12px;
+    border-left: 3px solid #2D7A4F;
+  }
+  .retour-box .ft {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2D7A4F;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .retour-box p { color: var(--noir); font-size: 0.88rem; margin: 0; }
+
+  /* TABLEAU BALANCE */
+  .balance {
+    background: var(--noir);
+    color: white;
+    padding: 60px 40px;
+  }
+  .balance .section-label { color: var(--or); }
+  .balance .section-title { color: white; }
+  .balance-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  @media (max-width: 600px) { .balance-grid { grid-template-columns: 1fr; } }
+  .balance-col h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+  }
+  .balance-col h3.verde { color: #5EC98B; }
+  .balance-col h3.rojo { color: #FF6B6B; }
+  .balance-ligne {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 0.9rem;
+  }
+  .balance-ligne .montant { font-weight: 600; }
+  .balance-ligne .montant.verde { color: #5EC98B; }
+  .balance-ligne .montant.rojo { color: #FF6B6B; }
+  .balance-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .saldo {
+    margin-top: 40px;
+    padding: 28px;
+    background: #1a1a1a;
+    border-left: 4px solid var(--or);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .saldo-label { font-size: 0.9rem; color: #999; }
+  .saldo-chiffre {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #5EC98B;
+  }
+
+  /* RISQUES */
+  .risques {
+    padding: 60px 40px;
+    background: #fff8f0;
+    border-top: 4px solid var(--rouge);
+  }
+  .risque-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+  .risque-num {
+    background: var(--rouge);
+    color: white;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+  .risque-item p { font-size: 0.95rem; color: var(--gris); padding-top: 4px; }
+  .risque-item strong { color: var(--noir); }
+
+  /* FOOTER */
+  .footer {
+    background: var(--bleu);
+    color: white;
+    padding: 40px;
+    text-align: center;
+  }
+  .footer p { opacity: 0.7; font-size: 0.85rem; margin-top: 12px; }
+
+  /* TOGGLE */
+  .toggle-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .toggle-icon.open { transform: rotate(45deg); }
+
+  @media (max-width: 768px) {
+    .hero, .bloc, .budget-global, .balance, .risques { padding: 40px 20px; }
+    .avertissement { padding: 28px 20px; }
+    .mesure-header { padding: 18px 20px 16px; }
+    .mesure-body.open { padding: 16px 20px 20px; }
+    .bloc-numero { font-size: 2.5rem; min-width: 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Élections présidentielles · France 2027</div>
+  <h1>La République<br>qui tient ses<br><span>promesses</span></h1>
+  <p class="hero-sub">Un programme honnête, chiffré, et pensé pour les 20 prochaines années. Pas pour les 6 prochains mois.</p>
+  <div class="tricolor"><span></span><span></span><span></span></div>
+</div>
+
+<!-- AVERTISSEMENT -->
+<div class="avertissement">
+  <p><strong>Un avertissement honnête :</strong> Rien de ce que vous allez lire ne changera votre vie dans deux ans. Ce programme demande de la patience. En échange, nous vous promettons la transparence totale sur les résultats — chiffres réels, tous les deux ans, vérifiables par tous. Si ça ne marche pas, on corrige. C'est ça, la différence.</p>
+</div>
+
+<!-- BUDGET GLOBAL -->
+<div class="budget-global">
+  <div class="section-label">Vue d'ensemble financière</div>
+  <div class="section-title">Les chiffres de départ</div>
+  <p style="color:var(--gris); max-width:700px;">France aujourd'hui : dette à 112% du PIB, déficit annuel de 150 milliards. Avant de dépenser un seul euro de plus, il faut trouver d'où il vient.</p>
+  <div class="budget-grid">
+    <div class="budget-card">
+      <div class="chiffre">3 200 Md€</div>
+      <div class="label">Dette totale actuelle</div>
+    </div>
+    <div class="budget-card rouge">
+      <div class="chiffre negatif">−150 Md€</div>
+      <div class="label">Déficit annuel à résorber</div>
+    </div>
+    <div class="budget-card vert">
+      <div class="chiffre positif">+114 Md€</div>
+      <div class="label">Nouveaux revenus identifiés</div>
+    </div>
+    <div class="budget-card or">
+      <div class="chiffre">+52 Md€</div>
+      <div class="label">Solde disponible pour réduire la dette</div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOC 1 -->
+<div class="bloc">
+  <div class="bloc-header">
+    <div class="bloc-numero">01</div>
+    <div class="bloc-titre-wrap">
+      <div class="section-label">Cohésion sociale</div>
+      <div class="bloc-titre">Que tout le monde ait les mêmes chances</div>
+      <p class="bloc-desc">Le problème central : selon le quartier où tu es né, tes chances d'avoir un bon travail sont radicalement différentes. Pas parce que tu es moins intelligent. Parce que le système t'a mis en échec avant même que tu commences.</p>
+    </div>
+  </div>
+
+  <!-- 1.1 -->
+  <div class="mesure">
+    <div class="mesure-header" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 1.1</div>
+        <div class="mesure-titre">Des écoles égales quel que soit le quartier</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill rouge">−12 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Si tu grandis dans un quartier pauvre, ton école a moins de bons profs, moins de matériel, et moins d'élèves qui réussissent autour de toi. Ce n'est pas une question de mérite : c'est la loterie du code postal. Un enfant né à Neuilly a 3 fois plus de chances d'aller en classe prépa qu'un enfant né à Marseille Nord.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Mélanger les élèves de différents milieux dans chaque école — comme en Finlande, où toutes les écoles ont des résultats similaires. Des profs mieux payés dans les zones difficiles. Des bâtiments rénovés. Des transports scolaires pour que personne ne soit exclu par la géographie.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>12 milliards par an. Source : impôts sur les très grandes fortunes (voir mesure 2.2). Répartis ainsi : 3 Md€ pour les bus scolaires, 4 Md€ pour rénover les écoles vétustes, 3 Md€ pour augmenter les profs en zones difficiles, 2 Md€ pour la formation professionnelle de qualité.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="retour-box" style="margin-top:16px">
+        <div class="ft">Retour sur investissement</div>
+        <p>En 15 ans : réduction du décrochage scolaire, moins de dépenses pénitentiaires et d'aide sociale d'urgence. Estimation : 8 à 12 Md€ d'économies annuelles à partir de 2040.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="mesure">
+    <div class="mesure-header" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 1.2</div>
+        <div class="mesure-titre">Être recruté pour ce qu'on sait, pas pour son nom</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill or" style="color:#000">Coût faible</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Envoyer exactement le même CV avec un prénom « Kévin » ou « Moussa » donne des résultats très différents. Des études scientifiques le prouvent : les personnes avec des prénoms perçus comme étrangers ont deux à trois fois moins de réponses. Ce n'est pas une impression — c'est une réalité documentée.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Les grandes entreprises reçoivent les CV sans nom ni prénom en première phase de sélection. Elles doivent publier chaque année leurs chiffres de recrutement. Si une discrimination est prouvée statistiquement, une amende sérieuse s'applique — pas une amende symbolique de quelques milliers d'euros, mais un montant qui fait mal.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>Coût quasi nul pour l'État : environ 200 millions d'euros pour mettre en place le système de contrôle et les audits. Ces frais sont couverts par les amendes perçues elles-mêmes les premières années.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="retour-box" style="margin-top:16px">
+        <div class="ft">Retour sur investissement</div>
+        <p>Plus de personnes qualifiées qui travaillent = plus de cotisations sociales, moins d'aides. En Suède, des résultats mesurables ont été obtenus en 8 ans.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.3 -->
+  <div class="mesure">
+    <div class="mesure-header" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 1.3</div>
+        <div class="mesure-titre">Un plan banlieues sérieux, blindé juridiquement sur 20 ans</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill rouge">−15 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Depuis 30 ans, chaque gouvernement annonce un "grand plan banlieues". Puis il y a des élections, un nouveau gouvernement arrive, et on repart à zéro. Résultat : des milliards dépensés sans résultat durable. Les habitants ne font plus confiance à ces promesses — et ils ont raison.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Une loi organique (un type de loi très difficile à annuler) qui blinde le budget pour 20 ans, quel que soit le parti au pouvoir. L'argent va concrètement sur : formations avec emploi garanti à la clé, transports vers les zones d'emploi, et espaces sportifs et culturels gérés par les habitants eux-mêmes.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>15 milliards investis maintenant pour économiser 25 milliards que l'État dépense chaque année en réponse aux crises : coûts policiers, aide sociale d'urgence, carcéral. Le calcul est simple : investir 15 pour éviter de dépenser 25, c'est rentable même pour un comptable.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="retour-box" style="margin-top:16px">
+        <div class="ft">Retour sur investissement</div>
+        <p>Moins de personnes en prison, moins d'aides d'urgence, plus de cotisants. À 15 ans, le solde devient positif. C'est mathématique, pas idéologique.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.4 -->
+  <div class="mesure">
+    <div class="mesure-header" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 1.4</div>
+        <div class="mesure-titre">Apprendre un métier, aussi respectable que l'université</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill">Inclus 1.1</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>En France, ne pas aller à l'université est souvent vécu comme un échec. Pourtant des métiers comme électricien, infirmier, technicien en énergie solaire ou développeur informatique sont bien payés, stables, et manquent cruellement de monde. On pousse trop de jeunes vers des licences sans débouché pendant que des secteurs entiers recrutent à tour de bras.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Investir massivement pour que la formation professionnelle soit de première qualité, avec des équipements modernes et des formateurs bien rémunérés. Implantation prioritaire dans les quartiers qui en ont le plus besoin. Des conventions obligatoires avec des entreprises qui s'engagent à embaucher les diplômés à la sortie.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>Inclus dans les 2 milliards de la mesure 1.1. Les entreprises signataires des conventions bénéficient d'une réduction de cotisations pendant 3 ans par embauche issue de ces formations — l'État ne paie donc pas seul.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BLOC 2 -->
+<div class="bloc">
+  <div class="bloc-header">
+    <div class="bloc-numero">02</div>
+    <div class="bloc-titre-wrap">
+      <div class="section-label">Économie et finances</div>
+      <div class="bloc-titre">Dépenser mieux, recetter plus justement</div>
+      <p class="bloc-desc">La France a beaucoup de dettes. La solution n'est ni couper partout ni dépenser sans compter. C'est dépenser mieux et faire payer ceux qui ne paient pas ce qu'ils doivent.</p>
+    </div>
+  </div>
+
+  <!-- 2.1 -->
+  <div class="mesure">
+    <div class="mesure-header rouge" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 2.1</div>
+        <div class="mesure-titre">Une règle budgétaire intelligente, pas de l'austérité aveugle</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill vert">Neutre</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>La France dépense 150 milliards de plus qu'elle ne gagne chaque année. Certains veulent tout couper (santé, éducation, retraites). D'autres veulent continuer à s'endetter sans limite. Les deux sont irresponsables. Il faut distinguer la bonne dette de la mauvaise.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Penser comme un propriétaire intelligent : s'endetter pour rénover sa maison (qui prend de la valeur), c'est bon. S'endetter pour payer l'épicerie, c'est dangereux. On applique cette logique à l'État : la dette est autorisée uniquement pour des investissements avec un retour économique mesurable. Les dépenses de fonctionnement courant doivent être équilibrées en 8 ans.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>Cette mesure ne coûte rien : c'est une règle de gestion, pas une dépense. Objectif chiffré : déficit courant zéro en 8 ans. Déficit d'investissement autorisé jusqu'à 2% du PIB (environ 60 Md€). Inspiré du modèle britannique d'avant 2008.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2.2 -->
+  <div class="mesure">
+    <div class="mesure-header rouge" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 2.2</div>
+        <div class="mesure-titre">Que les riches paient ce qu'ils doivent vraiment</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill vert">+80 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>La France a des taux d'imposition élevés, mais il existe des dizaines de trous dans la loi (appelés "niches fiscales") qui permettent aux très grandes fortunes et aux multinationales de payer beaucoup moins que ce qu'elles devraient légalement. Ce n'est pas illégal — mais c'est injuste. Un salarié ordinaire ne peut pas y accéder.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>On ne monte pas les impôts de la classe moyenne. On ferme les trous. Concrètement : 25 Md€ récupérés sur les héritages transmis via des sociétés écrans, 20 Md€ sur l'optimisation comptable de grandes entreprises, 15 Md€ sur les plus-values immobilières des gros investisseurs, 20 Md€ via un taux minimum de 20% pour les entreprises dépassant 10 M€ de chiffre d'affaires.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Qui est concerné</div>
+            <p>Uniquement les patrimoines supérieurs à 2 millions d'euros et les entreprises de plus de 10 millions de chiffre d'affaires. Si vous n'êtes pas dans ces catégories, vous ne payez rien de plus. Le citoyen ordinaire ne ressent rien dans son portefeuille.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2.3 -->
+  <div class="mesure">
+    <div class="mesure-header rouge" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 2.3</div>
+        <div class="mesure-titre">La transition écologique comme moteur d'emploi</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill rouge">−25 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Des millions de maisons et bâtiments français, souvent construits avant les années 1980, perdent la moitié de leur chaleur par les murs, les fenêtres et les toits. Résultat : des factures d'énergie énormes pour les familles, et des milliards envoyés à l'étranger pour acheter du pétrole et du gaz. La France dépend d'autres pays pour se chauffer.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Rénover 600 000 logements par an (isolation des murs, double vitrage, pompes à chaleur). Ce travail ne peut pas se délocaliser en Chine — les artisans et techniciens travaillent ici. Cela représente 300 000 emplois stables et bien payés dans toute la France, dans des petites villes comme dans les grandes.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>25 milliards financés par : obligations d'État vertes à 30 ans (comme emprunter à long terme pour un investissement durable), fonds européens actuellement non utilisés par la France, et suppression des subventions aux énergies fossiles (9 Md€ récupérés). Retour estimé : 40 Md€/an en 10 ans grâce aux économies d'importation et aux impôts des nouveaux emplois créés.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2.4 -->
+  <div class="mesure">
+    <div class="mesure-header rouge" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 2.4</div>
+        <div class="mesure-titre">Augmenter les salaires sans mentir sur comment</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill or" style="color:#000">−3 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Les salaires français stagnent depuis des années, surtout pour les employés entre 1 300€ et 2 500€ par mois. Les entreprises disent qu'elles ne peuvent pas payer plus à cause des charges. En attendant, leurs actionnaires touchent des dividendes records. Quelque chose ne va pas dans cette équation.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Trois leviers concrets : le SMIC sera indexé sur la productivité réelle (si le pays produit plus, les travailleurs gagnent plus). Les charges patronales baissent pour les entreprises qui embauchent entre 1,2 et 2 fois le SMIC. Et toutes les grandes entreprises cotées en bourse devront distribuer 20% de leurs bénéfices nets à leurs salariés.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>La réduction de charges (3 Md€) est compensée par la mesure 2.2. La participation obligatoire aux bénéfices ne coûte rien à l'État — c'est une redistribution interne à l'entreprise entre actionnaires et employés.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BLOC 3 -->
+<div class="bloc">
+  <div class="bloc-header">
+    <div class="bloc-numero">03</div>
+    <div class="bloc-titre-wrap">
+      <div class="section-label">État et services publics</div>
+      <div class="bloc-titre">Que l'État fonctionne vraiment</div>
+      <p class="bloc-desc">Santé et retraites : on ne coupe pas. Mais on réforme pour que l'argent serve réellement les citoyens et non la bureaucratie.</p>
+    </div>
+  </div>
+
+  <!-- 3.1 -->
+  <div class="mesure">
+    <div class="mesure-header or" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 3.1</div>
+        <div class="mesure-titre">Une seule porte pour tous les services de l'État</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill or" style="color:#000">−5 Md€ puis +15 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Pour gérer vos affaires avec l'État, vous devez vous connecter à impots.gouv.fr, ameli.fr, pole-emploi.fr, caf.fr, mon.service-public.fr... chacun avec des identifiants différents, des interfaces différentes, et aucun qui parle aux autres. Des milliers d'agents font des tâches redondantes d'un ministère à l'autre. C'est kafkaïen et coûteux.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>En trois ans : une seule application, un seul identifiant pour tout — impôts, sécurité sociale, aides, documents officiels. Comme ça fonctionne déjà en Estonie ou au Danemark, considérés comme les États les mieux gérés d'Europe.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>Investissement initial de 5 milliards sur 3 ans pour tout construire. Économie annuelle ensuite estimée par la Cour des Comptes : 15 à 20 milliards en bureaucratie redondante supprimée. Le retour sur investissement est atteint en moins de 12 mois après déploiement.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3.2 -->
+  <div class="mesure">
+    <div class="mesure-header or" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 3.2</div>
+        <div class="mesure-titre">Santé : mieux financée sans dépenser plus</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill vert">−2 Md€ nets</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Les urgences débordent parce que les gens n'ont pas de médecin de famille. Des examens sont faits deux fois parce que chaque hôpital a son propre dossier séparé. La France paie ses médicaments plus cher que l'Allemagne pour exactement les mêmes molécules. Et des soignants partent parce qu'ils sont mal payés et épuisés.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>On ne coupe pas dans la santé. On réforme : un dossier médical unique pour éviter les examens doublons (économie de 3 Md€), des médecins généralistes mieux équipés pour désengorger les urgences (économie de 2 Md€), et des négociations plus dures avec les laboratoires pour payer les médicaments au prix juste (économie de 4 Md€).</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Résultat financier</div>
+            <p>9 milliards d'économies internes réinjectées dans le système : revalorisation des salaires des soignants, réouverture de lits supprimés, déserts médicaux traités. Coût additionnel net pour l'État : seulement 2 milliards, couverts par la mesure 2.2.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3.3 -->
+  <div class="mesure">
+    <div class="mesure-header or" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 3.3</div>
+        <div class="mesure-titre">Retraites : personne ne perd, le système devient viable</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill or" style="color:#000">−3 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Le système de retraites n'est pas en crise parce que les pensions sont trop généreuses. Il est en difficulté parce qu'il y a de moins en moins de travailleurs pour chaque retraité. En 1970 : 4 travailleurs par retraité. Aujourd'hui : 1,7. La vraie solution n'est pas de couper les pensions — c'est d'avoir plus de gens qui travaillent et cotisent.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Les retraites ne baissent pas. Ce qui change : les retraites supérieures à 4 000€/mois versent une contribution de solidarité temporaire de 5% jusqu'à l'équilibre (moins de 3% des retraités sont concernés). Les petites retraites sous 1 200€/mois augmentent légèrement, indexées sur l'inflation réelle.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>Coût net de 3 milliards pour revaloriser les petites retraites, couvert par la contribution de solidarité des hautes retraites et par la mesure 2.2. À long terme, les mesures du Bloc 1 amènent plus de personnes au travail — donc plus de cotisations dans le système.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3.4 -->
+  <div class="mesure">
+    <div class="mesure-header or" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 3.4</div>
+        <div class="mesure-titre">Si un programme ne marche pas, on le coupe</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill vert">+20 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Des aides publiques qui n'ont jamais fonctionné continuent d'être financées année après année, parce que personne ne les évalue vraiment ou parce qu'il est politiquement risqué de les annuler. La Cour des Comptes a identifié 35 dispositifs d'aide à l'emploi qui se chevauchent et font la même chose en double.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Chaque programme public important sera évalué par des experts indépendants du gouvernement à 5 ans. Les résultats sont publiés en accès libre. Si les chiffres ne montrent pas d'impact réel, le programme est annulé et l'argent est redirigé vers ce qui marche.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Ce qu'on récupère</div>
+            <p>Estimation conservatrice : 20 à 30 milliards récupérables sur 5 ans en supprimant les doublons identifiés par la Cour des Comptes — subventions industrielles jamais réévaluées, aides à l'emploi qui se chevauchent, duplications entre État et Régions.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BLOC 4 -->
+<div class="bloc">
+  <div class="bloc-header">
+    <div class="bloc-numero">04</div>
+    <div class="bloc-titre-wrap">
+      <div class="section-label">Enseignement supérieur</div>
+      <div class="bloc-titre">L'université pour tous, sans endettement à vie</div>
+      <p class="bloc-desc">La France a la chance d'avoir des universités publiques peu chères. Mais "peu chères" ne veut pas dire accessibles. Entre les frais de vie, les inégalités d'orientation et les facs sous-financées, beaucoup de jeunes talentueux n'y arrivent jamais.</p>
+    </div>
+  </div>
+
+  <!-- 4.1 -->
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#6B4FAF" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 4.1</div>
+        <div class="mesure-titre">Une bourse universelle pour les études supérieures</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill" style="background:#6B4FAF">−8 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Le système de bourses actuel est un labyrinthe : des critères complexes basés sur les revenus des parents, des dossiers impossibles à remplir, des montants insuffisants. Résultat : des milliers d'étudiants travaillent 20 heures par semaine en parallèle de leurs études, accumulent du retard, et abandonnent. La sélection se fait par le portefeuille des parents, pas par le mérite.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Remplacer tout ça par une allocation universelle simple : 800€/mois pour tout étudiant inscrit dans un cursus reconnu, pendant 3 ans maximum pour une licence, 2 ans pour un master. La condition n'est pas le revenu des parents — c'est la présence aux cours et la progression dans les études.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on finance 8 milliards</div>
+            <p>Suppression du système de bourses actuel (économie de 3 Md€ en bureaucratie), redirection des aides au logement étudiant (2 Md€), complément par la mesure 2.2. En contrepartie, les frais d'inscription restent symboliques — on ne veut pas du modèle britannique où les étudiants s'endettent à vie.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="retour-box" style="margin-top:16px">
+        <div class="ft">Retour sur investissement</div>
+        <p>Plus d'étudiants qui terminent leurs études = plus de diplômés qui cotisent = retour fiscal sur 30 ans. Le Royaume-Uni a prouvé que l'endettement étudiant massif casse la mobilité sociale. On fait l'inverse.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.2 -->
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#6B4FAF" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 4.2</div>
+        <div class="mesure-titre">Des universités mieux financées, pas des usines à étudiants</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill" style="background:#6B4FAF">−5 Md€/an</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Un étudiant en grande école (HEC, Polytechnique, Sciences Po...) reçoit 3 à 4 fois plus d'argent public qu'un étudiant à l'université. Ces grandes écoles sont financées par tous les Français — y compris ceux dont les enfants n'y ont aucune chance d'entrer. C'est une injustice structurelle qui pénalise la majorité.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Augmenter le budget par étudiant dans les universités publiques de 30% sur 5 ans, avec priorité aux filières scientifiques, technologiques et de santé. En parallèle, imposer aux grandes écoles publiques un taux minimum de 30% d'étudiants boursiers — elles sont financées par tous, elles doivent être accessibles à tous.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on finance 5 milliards</div>
+            <p>Réduction des subventions publiques aux grandes écoles privées (1,5 Md€), redirection de fonds de formation professionnelle mal utilisés (2 Md€), et mesure 2.2 pour le reste. Les grandes écoles publiques gardent leur financement — elles s'ouvrent juste davantage.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4.3 -->
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#6B4FAF" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 4.3</div>
+        <div class="mesure-titre">Orienter les jeunes vers les métiers dont la France a besoin</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill" style="background:#6B4FAF">Coût faible</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Des milliers d'étudiants s'inscrivent chaque année en droit, en psychologie ou en communication — des filières saturées avec peu de débouchés — pendant que des secteurs entiers manquent de bras : santé, numérique, énergie, ingénierie. Personne au lycée ne leur explique vraiment ce qui les attend en sortant.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Un service d'orientation obligatoire en terminale avec des données réelles sur les débouchés par filière et par région — pas pour forcer les choix, mais pour donner les vraies informations. Plus des primes à l'installation dans les zones désertées (médecins, enseignants, ingénieurs) de 10 000 à 25 000€ selon la durée d'engagement.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Comment on le finance</div>
+            <p>Coût du service d'orientation : 500 millions. Primes à l'installation : 1 milliard par an, financé par les économies générées sur les déserts médicaux et scolaires à moyen terme. Chaque médecin installé en zone rurale évite des coûts hospitaliers disproportionnés.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BLOC 5 -->
+<div class="bloc">
+  <div class="bloc-header">
+    <div class="bloc-numero">05</div>
+    <div class="bloc-titre-wrap">
+      <div class="section-label">Politique étrangère</div>
+      <div class="bloc-titre">Une France qui pèse dans le monde sans se ruiner</div>
+      <p class="bloc-desc">La France est membre permanent du Conseil de sécurité de l'ONU, puissance nucléaire, et a des intérêts sur tous les continents. C'est une force. Mais ça coûte, et il faut choisir où concentrer cette influence.</p>
+    </div>
+  </div>
+
+  <!-- 5.1 -->
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#1A6B4A" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 5.1</div>
+        <div class="mesure-titre">L'Europe comme levier, pas comme contrainte</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill" style="background:#1A6B4A">Neutre</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Beaucoup de Français voient l'Europe comme quelque chose qui s'impose à eux de l'extérieur. C'est en grande partie parce que la France arrive souvent mal préparée à Bruxelles, sans alliances solides, et finit par accepter des règles qu'elle aurait pu influencer. On délègue notre souveraineté par désorganisation, pas par choix.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Changer d'approche : construire des alliances solides avec l'Allemagne, l'Espagne et l'Italie sur les dossiers industriels et sociaux. Utiliser le poids français pour imposer une fiscalité minimum européenne sur les grandes entreprises — ce qui rapporterait plus d'argent à tous les États membres. Défendre activement le modèle social européen.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Impact financier</div>
+            <p>Une fiscalité minimum européenne effective à 15% pour les multinationales rapporterait à la France entre 5 et 8 milliards supplémentaires selon les estimations de l'OCDE. C'est de la coopération intelligente, pas de la souveraineté abandonnée.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5.2 -->
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#1A6B4A" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 5.2</div>
+        <div class="mesure-titre">Afrique : une relation d'égal à égal, enfin</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill" style="background:#1A6B4A">−1 Md€ net</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>Des pays africains qui étaient des alliés historiques de la France s'en détournent un à un (Mali, Burkina Faso, Niger). La raison principale : une relation perçue comme coloniale, où la France intervient militairement et défend avant tout ses propres intérêts économiques. Cette perte d'influence a un coût réel pour la France.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>Fin des interventions militaires sans mandat africain explicite. Conversion de la dette de 14 pays africains en investissements locaux — l'argent reste en Afrique mais finance des infrastructures construites par des entreprises et travailleurs locaux. En échange : vrais partenariats économiques sur l'énergie solaire, l'agriculture et le numérique.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Impact financier</div>
+            <p>Réduction du budget militaire en Afrique : économie de 600 millions par an. Conversion de dette : coût comptable de 1 milliard sur 5 ans, retour en partenariats commerciaux estimé à 3 milliards sur 10 ans. Plus un gain diplomatique qui se traduit en influence réelle.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5.3 -->
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#1A6B4A" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Mesure 5.3</div>
+        <div class="mesure-titre">Défense : maintenir la puissance sans chèque en blanc</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="mesure-budget-pill" style="background:#1A6B4A">Neutre</div>
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+
+      <div class="fiche-citoyen">
+        <div class="fiche-citoyen-titre">En clair, pour le citoyen</div>
+        <div class="fiche-blocs">
+          <div class="fiche-bloc probleme">
+            <div class="fiche-bloc-label">🔴 Le problème</div>
+            <p>La France dépense des milliards en opérations militaires extérieures sans toujours avoir une stratégie claire de ce qu'elle y gagne. En parallèle, elle achète des équipements militaires (chars, avions, systèmes) en doublon avec ses partenaires européens, ce qui coûte beaucoup plus cher que si l'on mutualisait les achats.</p>
+          </div>
+          <div class="fiche-bloc proposition">
+            <div class="fiche-bloc-label">🔵 Ce qu'on propose</div>
+            <p>La dissuasion nucléaire est non négociable — c'est la garantie ultime de notre souveraineté et de notre siège à l'ONU. En revanche, les opérations militaires classiques à l'étranger sont évaluées au cas par cas : quel intérêt direct pour les Français ? Et on mutualise les achats d'équipements avec nos partenaires européens pour réduire les coûts.</p>
+          </div>
+          <div class="fiche-bloc financement">
+            <div class="fiche-bloc-label">🟡 Impact financier</div>
+            <p>Mutualisation européenne sur les équipements conventionnels : économie estimée de 1,5 milliard par an sans perte de capacité opérationnelle. Le budget défense global reste stable — il est mieux utilisé.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BLOC 6 : FAQ -->
+<div class="bloc" style="background:#f0f4ff">
+  <div class="bloc-header">
+    <div class="bloc-numero" style="color:#c5cce8">FAQ</div>
+    <div class="bloc-titre-wrap">
+      <div class="section-label">Questions du citoyen sceptique</div>
+      <div class="bloc-titre">Les vraies questions, les vraies réponses</div>
+      <p class="bloc-desc">Ce sont les questions que tout le monde se pose mais que peu de politiciens affrontent honnêtement. On les affronte.</p>
+    </div>
+  </div>
+
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#002395" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Question 1</div>
+        <div class="mesure-titre">« Tous les politiciens promettent ça. Pourquoi vous ce serait différent ? »</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+      <p>C'est la bonne question. La réponse honnête : on ne peut pas vous garantir qu'on sera différents. Ce qu'on peut faire, c'est créer des mécanismes qui rendent difficile de ne pas l'être.</p>
+      <p>Concrètement : chaque mesure de ce programme a un indicateur de résultat public et chiffré. Un rapport indépendant tous les deux ans, publié tel quel, sans filtre gouvernemental. Et une loi organique qui blinde les budgets des programmes à long terme pour qu'un gouvernement futur ne puisse pas les effacer en deux semaines.</p>
+      <p>Si dans 5 ans les chiffres ne bougent pas, vous aurez les preuves en main. Et vous voterez en conséquence.</p>
+    </div>
+  </div>
+
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#002395" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Question 2</div>
+        <div class="mesure-titre">« Pourquoi aider les banlieues ? Ils n'ont qu'à faire des efforts. »</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+      <p>C'est une question que beaucoup pensent mais peu disent. Elle mérite une réponse directe, pas moralisatrice.</p>
+      <p>Premier argument — l'efficacité : il y a dans ces quartiers des centaines de milliers de jeunes avec l'énergie et la capacité de travailler, cotiser et consommer. Aujourd'hui le système les bloque. Ça coûte à tout le monde — en aides sociales, en coûts policiers, en pertes fiscales. Débloquer ça est rentable pour l'ensemble des Français.</p>
+      <p>Deuxième argument — la justice : une étude envoie 200 CV identiques avec des noms différents. Le taux de réponse varie du simple au triple selon le nom. Ce n'est pas un manque d'effort. C'est le système qui ne fonctionne pas équitablement. On ne peut pas demander des efforts à quelqu'un face à un mur.</p>
+    </div>
+  </div>
+
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#002395" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Question 3</div>
+        <div class="mesure-titre">« Vous allez augmenter les impôts des classes moyennes ? »</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+      <p><strong>Non.</strong> C'est la réponse courte. La longue : toutes les mesures fiscales de ce programme ciblent les patrimoines supérieurs à 2 millions d'euros et les entreprises avec plus de 10 millions de chiffre d'affaires. La classe moyenne — un couple avec deux salaires autour du salaire médian, propriétaire ou locataire d'un logement standard — ne voit aucun impôt supplémentaire.</p>
+      <p>Ce qu'elle voit en revanche : une facture énergétique qui baisse grâce à la rénovation des logements, une meilleure prise en charge médicale, et une revalorisation du SMIC et des salaires moyens via les mesures 2.4.</p>
+    </div>
+  </div>
+
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#002395" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Question 4</div>
+        <div class="mesure-titre">« Et l'immigration ? Vous n'en parlez pas. »</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+      <p>On en parle. Mais on refuse de faire semblant que c'est la cause de tous les problèmes, parce que les données ne le confirment pas.</p>
+      <p>Les personnes qui participent aux émeutes après les matchs de foot sont dans leur immense majorité des Français nés en France, avec la nationalité française. Le problème n'est pas l'immigration — c'est l'exclusion de personnes qui sont déjà françaises depuis une ou deux générations.</p>
+      <p>Sur l'immigration elle-même : une politique migratoire claire avec des voies légales efficaces pour les profils dont la France a besoin — soignants, ingénieurs, artisans — et une procédure d'asile rapide et humaine. Ni portes grandes ouvertes ni mur. Une politique d'adultes.</p>
+    </div>
+  </div>
+
+  <div class="mesure">
+    <div class="mesure-header" style="border-left-color:#002395" onclick="toggle(this)">
+      <div>
+        <div class="mesure-num">Question 5</div>
+        <div class="mesure-titre">« Tout ça c'est bien sur le papier. Et si ça ne marche pas ? »</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+        <div class="toggle-icon">+</div>
+      </div>
+    </div>
+    <div class="mesure-body">
+      <p>Si ça ne marche pas, on corrige. C'est la réponse honnête d'un adulte, pas d'un démagogue.</p>
+      <p>Ce programme n'est pas une Bible. C'est un pari raisonné basé sur des données et des expériences d'autres pays. Certaines mesures fonctionneront mieux que prévu, d'autres moins bien. La différence avec les programmes habituels, c'est qu'on le saura — parce que les indicateurs sont publics — et qu'on aura le courage de le dire et d'ajuster.</p>
+      <p>Ce qui est certain, en revanche, c'est que ne rien changer a un coût. Un coût financier, social, et humain qui augmente chaque année. L'immobilisme n'est pas une option neutre — c'est un choix, et c'est le pire.</p>
+    </div>
+  </div>
+</div>
+
+<!-- BALANCE GÉNÉRALE -->
+<div class="balance">
+  <div class="section-label">Bilan financier complet</div>
+  <div class="section-title" style="color:white">Les comptes, en clair</div>
+
+  <div class="balance-grid">
+    <div class="balance-col">
+      <h3 class="verde">Ce qu'on gagne</h3>
+      <div class="balance-ligne">
+        <span>Fermeture niches fiscales</span>
+        <span class="montant verde">+80 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Suppression programmes inefficaces</span>
+        <span class="montant verde">+25 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Fin subventions énergies fossiles</span>
+        <span class="montant verde">+9 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Économies digitalisation État</span>
+        <span class="montant verde">+15 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Économies réforme santé interne</span>
+        <span class="montant verde">+9 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Fiscalité minimum européenne</span>
+        <span class="montant verde">+6 Md€</span>
+      </div>
+      <div class="balance-total">
+        <span>Total revenus nouveaux</span>
+        <span style="color:#5EC98B">+144 Md€</span>
+      </div>
+    </div>
+
+    <div class="balance-col">
+      <h3 class="rojo">Ce qu'on dépense</h3>
+      <div class="balance-ligne">
+        <span>Éducation et écoles</span>
+        <span class="montant rojo">−12 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Plan Banlieues 20 ans</span>
+        <span class="montant rojo">−15 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Santé (supplément net)</span>
+        <span class="montant rojo">−2 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Retraites basses revalorisées</span>
+        <span class="montant rojo">−3 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Transition énergétique</span>
+        <span class="montant rojo">−25 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Digitalisation État</span>
+        <span class="montant rojo">−5 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Allègement charges salaires moyens</span>
+        <span class="montant rojo">−3 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Allocation universelle étudiante</span>
+        <span class="montant rojo">−8 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Universités publiques renforcées</span>
+        <span class="montant rojo">−5 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Orientation + primes installation</span>
+        <span class="montant rojo">−1,5 Md€</span>
+      </div>
+      <div class="balance-ligne">
+        <span>Politique africaine (conversion dette)</span>
+        <span class="montant rojo">−1 Md€</span>
+      </div>
+      <div class="balance-total">
+        <span>Total dépenses nouvelles</span>
+        <span style="color:#FF6B6B">−80,5 Md€</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="saldo">
+    <div>
+      <div class="saldo-label">Solde disponible pour réduire le déficit</div>
+      <div style="font-size:0.8rem;color:#666;margin-top:4px;">Progressivement sur 5 ans, hors retours à long terme</div>
+    </div>
+    <div class="saldo-chiffre">+63,5 Md€/an</div>
+  </div>
+</div>
+
+<!-- RISQUES -->
+<div class="risques">
+  <div class="section-label">Honnêteté totale</div>
+  <div class="section-title" style="margin-bottom:30px">Ce qui peut mal tourner</div>
+
+  <div class="risque-item">
+    <div class="risque-num">1</div>
+    <p><strong>La résistance des lobbies.</strong> Fermer les niches fiscales des grandes fortunes va générer une pression énorme. Des cabinets d'avocats, des conseillers fiscaux, des groupes de pression vont tout faire pour bloquer ou vider ces mesures. On s'y engage publiquement : chaque modification législative sera publiée et expliquée en temps réel.</p>
+  </div>
+
+  <div class="risque-item">
+    <div class="risque-num">2</div>
+    <p><strong>Les retours sont des estimations.</strong> Les économies à 15 ans sont calculées par des économistes indépendants mais restent des projections. C'est pourquoi le programme prévoit des révisions tous les deux ans avec ajustements si nécessaire. Pas de dogmatisme.</p>
+  </div>
+
+  <div class="risque-item">
+    <div class="risque-num">3</div>
+    <p><strong>Le contexte économique européen.</strong> Si l'Europe entre en récession, les recettes fiscales baissent et les calculs changent. Aucun programme n'est immunisé contre ça. Mais ne rien faire coûte aussi, et ce coût augmente chaque année.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="tricolor" style="margin:0 auto 20px"><span></span><span></span><span></span></div>
+  <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;">La République qui tient ses promesses</div>
+  <p>Ce programme sera évalué publiquement tous les deux ans. Les chiffres réels, pas les discours.</p>
+  <p style="margin-top:8px;font-size:0.75rem;opacity:0.5;">Programme électoral · France 2027 · Document de campagne</p>
+</div>
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const icon = header.querySelector('.toggle-icon');
+    const isOpen = body.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.mesure-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.toggle-icon').forEach(i => { i.classList.remove('open'); i.textContent = '+'; });
+    // Open this one if it was closed
+    if (!isOpen) {
+      body.classList.add('open');
+      icon.classList.add('open');
+      icon.textContent = '+';
+    }
+  }
+</script>
+</body>
+</html>
